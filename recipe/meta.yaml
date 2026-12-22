@@ -1,4 +1,4 @@
-{% set version = "3.1.1" %}
+{% set version = "3.2.0" %}
 
 package:
   name: photutils-base
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/photutils/photutils-{{ version }}.tar.gz
-  sha256: 32ea59ea38ed910374f7d75a5498b90ef1c5e839c2804f44f25fa024587f0506
+  sha256: 5396c35193541d05c41e215704b1dee07c80c4fa16fe05857057bd6f3ccc4d4f
 
 build:
   number: 0
@@ -23,7 +23,7 @@ requirements:
   host:
     - python
     - pip
-    - astropy-base >=7.0
+    - astropy-base >=7.1
     - cython >=3.1.2,<4
     - extension-helpers >=1.4,<2
     - numpy
@@ -32,8 +32,9 @@ requirements:
     - setuptools_scm >=8.2
   run:
     - python
-    - astropy-base >=7.0
+    - astropy-base >=7.1
     - numpy >=2.0
+    - packaging >=25.0
     - scipy >=1.15
 
 test:
@@ -42,9 +43,11 @@ test:
   imports:
     - photutils
     - photutils.aperture
+    - photutils.asdf
+    - photutils.asdf.converters
+    - photutils.asdf.resources
     - photutils.background
     - photutils.centroids
-    - photutils.converters
     - photutils.datasets
     - photutils.detection
     - photutils.geometry
@@ -53,8 +56,8 @@ test:
     - photutils.profiles
     - photutils.psf
     - photutils.psf_matching
-    - photutils.resources
     - photutils.segmentation
+    - photutils.simulation
     - photutils.utils
 
 outputs:
@@ -72,15 +75,15 @@ outputs:
         - python {{ python_min }}
       run:
         - python >={{ python_min }}
-        - asdf >=3.3
+        - asdf >=4.4
         - asdf-astropy >=0.10
-        - bottleneck >=1.4
-        - gwcs >=0.22
+        - bottleneck >=1.5
+        - gwcs >=0.24
         - matplotlib-base >=3.10
-        - rasterio >=1.4
-        - regions >=0.10
+        - rasterio >=1.5
+        - regions >=0.11
         - shapely >=2.1
-        - tqdm >=4.67
+        - tqdm >=4.68
         - {{ pin_subpackage('photutils-base', max_pin="x.x.x") }}
     test:
       requires:
@@ -89,6 +92,8 @@ outputs:
       imports:
         - photutils
         - photutils.aperture
+        - photutils.asdf
+        - photutils.asdf.extension
         - photutils.background
         - photutils.centroids
         - photutils.datasets
@@ -98,8 +103,9 @@ outputs:
         - photutils.morphology
         - photutils.profiles
         - photutils.psf
-        - photutils.psf.matching
+        - photutils.psf_matching
         - photutils.segmentation
+        - photutils.simulation
         - photutils.utils
 
 about:
